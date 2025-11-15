@@ -1,0 +1,483 @@
+:root {
+  /* Light theme - Improved */
+  --bg: #f5f7fa; /* خلفية فاتحة وأكثر نعومة */
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #2563eb; /* أزرق أساسي */
+  --accent-2: #10b981; /* أخضر ثانوي */
+  --surface: #eef2ff; /* سطح خفيف للعناصر (مثل الأيقونات) */
+  --danger: #ef4444;
+
+  /* spacing */
+  --radius: 14px; /* زيادة نصف القطر قليلاً */
+  --gap: 16px; /* زيادة المسافة بين العناصر قليلاً */
+
+  /* Shadows */
+  --shadow-sm: 0 2px 5px rgba(2, 6, 23, 0.03);
+  --shadow-md: 0 8px 25px rgba(2, 6, 23, 0.08);
+  --shadow-lg: 0 16px 40px rgba(2, 6, 23, 0.12);
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] {
+  --bg: #0d1421; /* خلفية داكنة أكثر عمقاً */
+  --card: #151b2c; /* لون البطاقة أغمق قليلاً */
+  --text: #e6eef8;
+  --muted: #9aa6b2;
+  --accent: #7b9cff; /* أزرق فاتح أكثر وضوحًا في الداكن */
+  --accent-2: #4ce0a2; /* أخضر فاتح أكثر وضوحًا في الداكن */
+  --surface: #222c40; /* خلفية الأيقونات في الداكن */
+  --danger: #ff8585;
+  --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* global reset */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, system-ui, -apple-system, "Noto Naskh Arabic",
+    "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); /* استخدام متغير الخلفية مباشرة */
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: background 0.3s ease, color 0.3s ease; /* إضافة انتقال للخلفية والنص */
+}
+
+/* container */
+.app {
+  width: 100%;
+  max-width: 1000px; /* تقليل العرض الأقصى قليلاً */
+  margin: 0 auto;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+  margin-bottom: 24px; /* زيادة الهامش السفلي */
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo {
+  background: var(--surface);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 22px; /* تكبير الأيقونة قليلاً */
+  box-shadow: var(--shadow-sm);
+  display: flex; /* لضمان تمركز الأيقونة */
+  align-items: center;
+  justify-content: center;
+}
+.brand-title {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.brand-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.theme-toggle {
+  background: var(--surface); /* استخدام سطح الأيقونات كخلفية */
+  border: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.theme-toggle:hover {
+  background: color-mix(in srgb, var(--surface) 80%, var(--muted)); /* تأثير بسيط عند التحويم */
+}
+[data-theme="dark"] .theme-toggle {
+  background: var(--surface);
+}
+
+/* main card */
+.main-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 30px; /* زيادة المساحة الداخلية للبطاقة */
+  box-shadow: var(--shadow-lg); /* استخدام ظل أكبر للبطاقة الرئيسية */
+  transition: all 0.3s ease;
+  min-height: 400px;
+}
+
+/* Home (services list) */
+.home {
+  max-width: 100%;
+}
+.main-title {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+.main-subtitle {
+  margin: 0 0 24px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Services grid */
+.services {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--gap);
+}
+
+/* responsive grid */
+@media (min-width: 550px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.service-btn {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 18px; /* زيادة مساحة الزر */
+  border-radius: 16px; /* نصف قطر أكبر */
+  border: 1px solid color-mix(in srgb, var(--surface) 50%, transparent); /* تحديد أرق */
+  background: color-mix(in srgb, var(--surface) 20%, var(--card)); /* خلفية فاتحة جداً لإبرازها */
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.2s ease; /* انتقال مرن للـ bounce effect */
+  text-align: right;
+  color: var(--text); /* ضمان وضوح النص */
+  box-shadow: var(--shadow-sm);
+}
+
+.service-btn:hover {
+  transform: translateY(-5px); /* حركة رفع أكثر وضوحاً */
+  box-shadow: var(--shadow-md); /* ظل متوسط عند التحويم */
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent); /* تغيير طفيف للحد */
+}
+
+.service-left {
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon {
+  font-size: 28px; /* أيقونة أكبر */
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.service-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.label {
+  font-weight: 700;
+  font-size: 1.1em; /* خط أكبر للعنوان */
+}
+.soon {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.soon::before {
+  content: "🔒";
+  font-size: 10px;
+}
+.service-btn.disabled .soon::before {
+  content: "قريباً"; /* تغيير النص لـ "قريباً" فقط إذا أردت حذف القفل */
+}
+
+/* disabled */
+.service-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(0.1);
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(0, 0, 0, 0.04);
+}
+.service-btn.disabled:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Form section */
+.form-section {
+  max-width: 760px;
+  width: 100%;
+}
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-bottom: 12px;
+}
+.form-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+.back {
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+.back:hover {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin-top: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field label {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="date"],
+.field select,
+.field input {
+  padding: 12px 14px; /* زيادة الـ padding */
+  border-radius: 12px; /* نصف قطر أكبر */
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); /* حد خفيف ومرئي */
+  background: var(--bg); /* خلفية خفيفة لعناصر الإدخال */
+  color: var(--text);
+  outline: none;
+  min-height: 44px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.field input::placeholder {
+  color: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+/* two-column grid inside form */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+@media (min-width: 700px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* checkbox */
+.checkbox {
+  font-size: 15px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+}
+.checkbox label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 500;
+}
+.checkbox input[type="checkbox"] {
+  /* Hide default checkbox and style a custom one if needed, 
+     but for simplicity, we'll keep the default and style the surrounding text */
+  margin-left: 8px;
+  transform: scale(1.1) translateY(1px);
+  accent-color: var(--accent); /* تغيير لون المربع عند التحديد */
+}
+/* زر الأدمن في الأعلى */
+.admin-btn {
+  background: var(--primary);
+  color: #2e2b2b;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+  margin-right: 8px;
+}
+
+.admin-btn:hover {
+  background: color-mix(in srgb, var(--primary) 90%, rgb(77, 161, 230));
+}
+
+/* صفحة تسجيل الأدمن */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  width: 300px;
+}
+
+.login-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.login-btn {
+  background: var(--primary);
+  color: #2e2b2b;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.login-btn:hover {
+  background: color-mix(in srgb, var(--primary) 90%, black);
+}
+
+/* submit */
+.submit {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  padding: 14px 16px; /* زيادة الـ padding */
+  border-radius: 14px; /* نصف قطر أكبر قليلاً */
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1em;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+  transition: all 0.2s ease;
+}
+.submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: var(--muted);
+}
+[data-theme="dark"] .submit {
+  box-shadow: 0 8px 25px rgba(123, 156, 255, 0.2);
+}
+[data-theme="dark"] .submit:hover:not(:disabled) {
+  box-shadow: 0 10px 30px rgba(123, 156, 255, 0.3);
+}
+
+/* footer */
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* small screens polish */
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+  .main-card {
+    padding: 20px;
+    min-height: 300px;
+  }
+  .topbar {
+    margin-bottom: 20px;
+  }
+  .brand-title {
+    font-size: 1.1em;
+  }
+  .brand-sub {
+    display: block; /* إظهار العنوان الفرعي إذا كانت هناك مساحة */
+    font-size: 12px;
+  }
+  .logo {
+    font-size: 18px;
+    padding: 8px;
+  }
+  .theme-toggle {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  .service-btn {
+    padding: 14px;
+    gap: 12px;
+  }
+  .icon {
+    font-size: 24px;
+    padding: 10px;
+  }
+}
